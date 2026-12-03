@@ -74,7 +74,7 @@ class FitsWcsImagingConverterTest {
     void deserializeFitsWcsImaging_crpixAdjustedToZeroBased() {
         final AsdfNode projNode = createProjectionNode("gnomonic-1.2.0", "pix2sky");
         final AsdfNode node = createFitsWcsImagingNode(
-                new double[]{2048.0, 2048.0},
+                new double[]{2047.0, 2047.0},
                 new double[]{45.0, 30.0},
                 new double[]{1e-5, 1e-5},
                 new double[][]{{1.0, 0.0}, {0.0, 1.0}},
@@ -98,7 +98,7 @@ class FitsWcsImagingConverterTest {
     void deserializeFitsWcsImaging_withStereographicProjection() {
         final AsdfNode projNode = createProjectionNode("stereographic-1.2.0", "pix2sky");
         final AsdfNode node = createFitsWcsImagingNode(
-                new double[]{1024.0, 1024.0},
+                new double[]{1023.0, 1023.0},
                 new double[]{90.0, 0.0},
                 new double[]{-1e-4, 1e-4},
                 new double[][]{{1.0, 0.0}, {0.0, 1.0}},
@@ -138,7 +138,7 @@ class FitsWcsImagingConverterTest {
         assertInstanceOf(NamedTransform.class, projTransform);
 
         final AsdfNode node = createFitsWcsImagingNode(
-                new double[]{2048.0, 2048.0},
+                new double[]{2047.0, 2047.0},
                 new double[]{45.0, 30.0},
                 new double[]{1e-5, 1e-5},
                 new double[][]{{1.0, 0.0}, {0.0, 1.0}},

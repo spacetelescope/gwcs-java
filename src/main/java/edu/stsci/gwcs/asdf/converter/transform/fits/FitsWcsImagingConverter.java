@@ -35,11 +35,6 @@ public class FitsWcsImagingConverter extends ConverterBase {
         final int pcCols = pcNd.getShape().get(1);
         final double[][] pc = pcNd.toArray(new double[pcRows][pcCols]);
 
-        // ASDF stores crpix in FITS 1-based convention; FitsWcsImaging uses 0-based
-        for (int i = 0; i < crpix.length; i++) {
-            crpix[i] -= 1;
-        }
-
         final AsdfNode projectionNode = node.get("projection");
         final Projection projection = unwrapProjection(support().deserializeTransform(projectionNode));
 
